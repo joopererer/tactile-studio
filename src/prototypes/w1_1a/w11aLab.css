@@ -1,0 +1,662 @@
+/* ==========================================================================
+   W1.1a Experimental Prototypes — HMI A, HMI B & P0/P1/P2 Paper Physics Lab
+   ========================================================================== */
+
+.lab-hmi-root {
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 22% 10%, #2b2723 0%, #1b1917 58%, #131210 100%);
+  color: #f3ede3;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.lab-topbar {
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(20, 18, 16, 0.85);
+}
+
+.lab-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lab-proto-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(217, 93, 57, 0.2);
+  color: #ffc3ae;
+  border: 1px solid rgba(217, 93, 57, 0.42);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lab-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.lab-tab {
+  min-height: 32px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(243, 237, 227, 0.82);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lab-tab.is-current {
+  background: #d95d39;
+  border-color: #d95d39;
+  color: #fff;
+}
+
+.lab-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+
+.lab-mode-mobile .lab-workspace {
+  flex-direction: column;
+}
+
+/* HMI B Desktop External Side Paper Tray */
+.lab-side-tray {
+  width: 248px;
+  flex-shrink: 0;
+  padding: 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(25, 23, 20, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.lab-side-tray.is-drag-over {
+  box-shadow: inset 0 0 0 2px #d95d39;
+}
+
+.lab-tray-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.lab-tray-sub {
+  font-size: 11px;
+  color: rgba(243, 237, 227, 0.6);
+}
+
+.lab-tray-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.lab-tray-empty {
+  flex: 1;
+  min-height: 120px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.16);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  color: rgba(243, 237, 227, 0.72);
+}
+
+.lab-tray-empty p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lab-tray-empty small {
+  font-size: 11px;
+  color: rgba(243, 237, 227, 0.5);
+  line-height: 1.45;
+}
+
+/* External pile cards (side-stack & compact-strip) */
+.pd-ext-pile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pd-ext-pile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(243, 237, 227, 0.78);
+}
+
+.pd-ext-pile-go {
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 0;
+  background: #d95d39;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pd-ext-pile-side-stack .pd-ext-pile-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.pd-ext-pile-compact-strip {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 4px 8px;
+}
+
+.pd-ext-pile-compact-strip .pd-ext-pile-cards {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.pd-ext-card {
+  position: relative;
+  height: 82px;
+  min-width: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5efe6;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  transform: rotate(var(--card-rot, 0deg));
+  cursor: pointer;
+}
+
+.pd-ext-pile-compact-strip .pd-ext-card {
+  height: 56px;
+  width: 56px;
+  flex-shrink: 0;
+  transform: none;
+}
+
+.pd-ext-card.is-next {
+  border-color: #ff7e57;
+}
+
+.pd-ext-overflow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Machine Center Area */
+.lab-machine-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+}
+
+.lab-mode-mobile .lab-machine-stage {
+  padding: 6px 8px 4px;
+}
+
+.lab-machine-shell {
+  width: min(100%, 640px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #22201d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+}
+
+.lab-machine-shell.is-large {
+  width: min(100%, 740px);
+}
+
+/* Realistic Slim Paper Entry Neck (eliminates giant white preview box!) */
+.lab-entry-neck {
+  position: relative;
+  flex: 0 0 auto;
+  height: 92px;
+  background: radial-gradient(circle at 50% 100%, #34302b 0%, #211f1c 78%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: height 200ms ease;
+}
+
+.lab-entry-neck.has-paper {
+  height: 185px;
+  background: radial-gradient(circle at 50% 80%, #3d3832 0%, #24211e 76%);
+}
+
+.lab-variant-hmi-b.lab-mode-desktop .lab-entry-neck.is-slim {
+  height: 76px;
+}
+
+.lab-variant-hmi-b.lab-mode-desktop .lab-entry-neck.has-paper {
+  height: 156px;
+}
+
+.lab-mode-mobile .lab-entry-neck {
+  height: 66px;
+}
+
+.lab-mode-mobile .lab-entry-neck.has-paper {
+  height: 116px;
+}
+
+.lab-entry-neck.is-drag-over {
+  box-shadow: inset 0 0 0 2.5px #d95d39;
+}
+
+.lab-slot-prompt {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.lab-slot-prompt-text {
+  font-size: 12px;
+  color: rgba(243, 237, 227, 0.72);
+}
+
+.lab-slot-prompt-btns {
+  display: flex;
+  gap: 8px;
+}
+
+/* Narrow Industrial Feed Throat & Faceplate */
+.lab-chassis-head {
+  flex-shrink: 0;
+  padding: 10px 16px 12px;
+  background: linear-gradient(180deg, #3c3935 0%, #2b2926 55%, #201e1c 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lab-mode-mobile .lab-chassis-head {
+  padding: 7px 12px 8px;
+  gap: 6px;
+}
+
+.lab-throat-housing {
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #161513 0%, #2a2825 100%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.lab-narrow-slot {
+  height: 9px;
+  width: 100%;
+  border-radius: 5px;
+  background: #0a0908;
+  position: relative;
+  overflow: hidden;
+}
+
+.lab-narrow-slot.is-active {
+  box-shadow: 0 0 0 1.5px rgba(217, 93, 57, 0.82), 0 0 14px rgba(217, 93, 57, 0.35);
+}
+
+.lab-faceplate-deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lab-mobile-head-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lab-mobile-head-center {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: rgba(243, 237, 227, 0.82);
+}
+
+/* Cut Mode Knob + Original Monochrome Texture Icons */
+.lab-cut-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.lab-cut-icons-arc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lab-cut-icon-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(243, 237, 227, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lab-cut-icon-btn.is-active {
+  background: #f3ede3;
+  border-color: #f3ede3;
+  color: #1c1a18;
+}
+
+.lab-cut-knob {
+  width: 40px;
+  height: 40px;
+}
+
+.lab-mode-mobile .lab-cut-knob {
+  width: 34px;
+  height: 34px;
+}
+
+/* Continuous 0-100% Rotary Volume Knob */
+.lab-vol-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.lab-vol-knob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  background: radial-gradient(circle at 32% 28%, #56524d 0%, #2d2b28 66%, #1c1a18 100%);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  position: relative;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.lab-mode-mobile .lab-vol-knob {
+  width: 36px;
+  height: 36px;
+}
+
+.lab-vol-knob.is-dragging {
+  border-color: #49b675;
+}
+
+.lab-vol-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lab-vol-pct {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  min-width: 32px;
+  text-align: right;
+  color: rgba(243, 237, 227, 0.85);
+}
+
+.lab-mute-mini {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3ede3;
+  font-size: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lab-mute-mini.is-muted {
+  background: rgba(217, 93, 57, 0.24);
+  border-color: rgba(217, 93, 57, 0.55);
+  color: #ffc5b2;
+}
+
+/* Translucent Collector Bin — takes all remaining vertical height */
+.lab-bin {
+  flex: 1;
+  min-height: 120px;
+  position: relative;
+  background: linear-gradient(180deg, #dad3c7 0%, #d0c8ba 58%, #c3b9a8 100%);
+  overflow: hidden;
+}
+
+/* Mobile Dock — ALWAYS fits within 100dvh with ZERO scrolling */
+.lab-mobile-dock {
+  flex-shrink: 0;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: rgba(20, 18, 16, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lab-mobile-dock.is-side {
+  width: 220px;
+  border-top: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  justify-content: center;
+}
+
+.lab-dock-row-main {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 6px;
+}
+
+.lab-dock-row-sub {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.lab-mobile-dock .pd-thumb-btn {
+  min-height: 44px;
+  padding: 4px 6px;
+}
+
+.lab-mobile-dock .pd-dock-chip {
+  min-height: 40px;
+}
+
+/* ==========================================================================
+   W1.1a Lab Hub & P0 / P1 / P2 Flexible Paper Physics Comparison Page
+   ========================================================================== */
+
+.lab-hub-root,
+.phys-lab-root {
+  min-height: 100dvh;
+  background: radial-gradient(circle at 20% 10%, #2a2622 0%, #1a1816 60%, #12110f 100%);
+  color: #f3ede3;
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-hub-main {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lab-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.lab-hub-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lab-hub-card h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.lab-hub-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(243, 237, 227, 0.72);
+  flex: 1;
+}
+
+/* Paper Physics Comparison Grid */
+.phys-lab-controls {
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(22, 20, 18, 0.8);
+}
+
+.phys-lab-grid {
+  flex: 1;
+  padding: 12px 16px 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  min-height: 0;
+}
+
+@media (max-width: 960px) {
+  .phys-lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.phys-panel {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #23211e;
+  display: flex;
+  flex-direction: column;
+}
+
+.phys-panel-head {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+}
+
+.phys-panel-canvas-wrap {
+  position: relative;
+  height: 360px;
+  background: linear-gradient(180deg, #ddd6ca 0%, #cfc6b7 62%, #c1b7a5 100%);
+}
+
+.phys-panel-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.phys-panel-metrics {
+  padding: 8px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: rgba(243, 237, 227, 0.82);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.2);
+}

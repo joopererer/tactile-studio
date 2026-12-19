@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build & test outputs
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.wrangler/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local env & secrets
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# Internal development notes & complete historical evidence
+# (Preserved locally outside Git at pre-v0.2.0 archive)
+/AGENTS.md
+/AGENT_01.md
+/AGENT_02_W1_1.md
+/ASSET_GUIDELINES.md
+/DEVELOPMENT.md
+/SIMULATOR_STANDARD.md
+/TACTILE_STUDIO_MASTER_PLAN.md
+/UX_HMI_GUIDELINES.md
+/docs/DECISIONS.md
+/docs/MIGRATION_MANIFEST.md
+/docs/PROGRESS.md
+/docs/W2_*.md
+/docs/W2.7_*.md
+/docs/W2.7b_*.md
+/docs/evidence/
+/docs/shredly/
