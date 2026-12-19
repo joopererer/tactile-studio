@@ -23,24 +23,50 @@ function tactilePwaPrecachePlugin(): Plugin {
         .sort()
         .map((f) => `/assets/${f}`);
 
+      const iconsDir = path.join(outDir, 'icons');
+      const iconFiles = fs.existsSync(iconsDir)
+        ? fs
+            .readdirSync(iconsDir)
+            .filter((f) => !f.startsWith('.'))
+            .sort()
+            .map((f) => `/icons/${f}`)
+        : [];
+
+      const staticShellFiles = [
+        '/index.html',
+        '/manifest.webmanifest',
+        ...iconFiles,
+        ...assetFiles,
+      ].sort();
+
+      // Hash the SW template (before placeholder injection, avoiding circular deps)
+      // plus every precached shell file, manifest, icon, and built JS/CSS chunk.
+      const swSource = fs.readFileSync(swPath, 'utf8');
       const hash = crypto.createHash('sha256');
-      for (const rel of assetFiles) {
-        hash.update(rel);
-        hash.update(fs.readFileSync(path.join(outDir, rel.slice(1))));
+      hash.update('sw-template\0');
+      hash.update(Buffer.from(swSource, 'utf8'));
+      hash.update('\0');
+      for (const rel of staticShellFiles) {
+        const full = path.join(outDir, rel.slice(1));
+        if (!fs.existsSync(full)) continue;
+        const content = fs.readFileSync(full);
+        hash.update(`${rel}\0${String(content.length)}\0`);
+        hash.update(content);
+        hash.update('\0');
       }
       const shortHash = hash.digest('hex').slice(0, 12);
       const cacheName = `tactile-studio-shell-${shortHash}`;
 
-      let swSource = fs.readFileSync(swPath, 'utf8');
-      swSource = swSource.replace(
+      let outputSw = swSource;
+      outputSw = outputSw.replace(
         /const CACHE_NAME = '[^']+';/,
         `const CACHE_NAME = '${cacheName}';`,
       );
-      swSource = swSource.replace(
+      outputSw = outputSw.replace(
         /const EXTRA_PRECACHE_ASSETS = \[\];/,
         `const EXTRA_PRECACHE_ASSETS = ${JSON.stringify(assetFiles)};`,
       );
-      fs.writeFileSync(swPath, swSource, 'utf8');
+      fs.writeFileSync(swPath, outputSw, 'utf8');
     },
   };
 }

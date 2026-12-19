@@ -35,12 +35,18 @@ function isCacheableStaticRequest(request, url) {
 }
 
 self.addEventListener('install', (event) => {
-  // Atomic precache: if any asset fails to fetch, install rejects and the
-  // existing active Service Worker + cache remain completely intact.
+  // Atomic precache: if any asset fails to fetch, delete ONLY this failed
+  // version's cache entry and reject install so the existing active SW and
+  // its cache remain completely intact.
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       const urls = [...new Set([...APP_SHELL_URLS, ...EXTRA_PRECACHE_ASSETS])];
-      await cache.addAll(urls);
+      try {
+        await cache.addAll(urls);
+      } catch (err) {
+        await caches.delete(CACHE_NAME);
+        throw err;
+      }
     }),
   );
 });
