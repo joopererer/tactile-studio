@@ -2,12 +2,12 @@
 
 All notable changes to Tactile Studio are documented in this file.
 
-## [0.2.0] — Release Candidate (Staging / Pre-Release)
+## [0.2.0] — First Public Web / PWA Release (2026-12-19)
 
-> **Status**: Final release candidate prepared for online staging verification. Formal Git tag `v0.2.0` and GitHub Release will be created only after human online acceptance on PC and Android.
+> **Status**: **Official First Public Release** (`v0.2.0`). Verified on real **PC Chrome/Edge (7/7 PASS)** and **Android Chrome (7/7 PASS)** at [https://tactilestudio.joopererer.com](https://tactilestudio.joopererer.com).
 
 ### Added
-- **Tactile Studio Web Shell**: Minimal studio home (`/`) with lazy-loaded simulator entry (`/play/shredly`) and bilingual Chinese / English UI toggle.
+- **Tactile Studio Brand & Web Shell**: Official landing page (`/`), bilingual English / Simplified Chinese UI, brand banner, social preview, and real-time audio+video release demo (`demo-av.mp4` & `demo.gif`).
 - **Shredly Web Flagship Simulator** (core frozen, pure local-memory simulation):
   - Responsive **HMI A/B** fusion layout with PC / Android zero-scroll primary controls (`visualViewport` height adaptation).
   - **220 mm** virtual feed slot with **A4** max fit preset (`Auto / A4 / ISO B5 / A5 / A6 / 4×6"`), default **85%** paper scale (`60%–100%`), and strict aspect-ratio preservation.
@@ -18,12 +18,15 @@ All notable changes to Tactile Studio are documented in this file.
   - Interactive bin controls: **Shake**, **Compact**, and **Empty Bin**.
   - **28 deterministic Web Audio API** procedural sound effects with continuous 0–100% volume control and safe user-gesture audio unlock.
 - **Offline-First PWA**:
-  - Build-time versioned precache manifest (`tactile-studio-shell-<sha256-12>`) including lazy-loaded `/play/shredly` chunks.
-  - **Safe multi-window update policy**: no forced `skipWaiting()` takeover or `controllerchange` auto-reload; each Service Worker version reads/writes only its own cache and waits for all old clients to exit before activating.
-  - Five-surface privacy guarantee verified in automated tests: zero user image persistence across Cache Storage, `localStorage`, `sessionStorage`, `IndexedDB`, or outbound network requests.
-- **Cloudflare Workers Static Assets Deployment Config**: Added `wrangler.jsonc` and `public/_headers` with SPA navigation fallback, cache revalidation rules, and security/CSP headers.
-- **Open-Source Release Preparation**: Added MIT `LICENSE`, `THIRD_PARTY_LICENSES.md`, `ASSET_LICENSES.md`, English & Simplified Chinese READMEs, and curated product documentation under `docs/`.
+  - Build-time versioned precache manifest (`tactile-studio-shell-5e6207246d82`) covering SW template, HTML shell, manifest, icons, and all built JS/CSS chunks (including lazy `/play/shredly`).
+  - **Safe multi-window update policy**: no forced `skipWaiting()` takeover or `controllerchange` auto-reload; scoped per-version caches; waits for all old clients to exit before activating; failed install cleans up only its own cache entry.
+  - Five-surface privacy guarantee verified online and offline: zero user image persistence across Cache Storage, `localStorage`, `sessionStorage`, `IndexedDB`, or outbound network requests.
+- **Cloudflare Workers Static Assets Deployment**: Live at `https://tactilestudio.joopererer.com` (`wrangler.jsonc` + `public/_headers`), with canonical / Open Graph metadata and `/index.html` 307 redirect handling.
+- **Open-Source Governance**: MIT `LICENSE`, `THIRD_PARTY_LICENSES.md`, `ASSET_LICENSES.md`, English & Simplified Chinese READMEs, and curated product documentation under `docs/`.
 
-### Known Notes
-- Under high-density `2 mm` / `4 mm` stacking, Matter.js soft-solver floor settling may trigger rare `floor` recovery events (zero side-wall escapes observed in baseline tests; documented in `docs/KNOWN_ISSUES.md`).
-- iOS / iPadOS Safari and desktop Firefox remain `PENDING` real-device verification.
+### Known Limitations
+- **iOS / iPadOS Safari** and **PC Firefox** remain **`PENDING`** real-device verification.
+- Frame rates may dip on lower-end devices under high-density `2 mm` strip stacks; no universal 60 FPS claim is made.
+- Under Cloudflare Workers pure static SPA routing, missing paths under `/assets/*` or `/icons/*` return `200 text/html`; `sw.js` explicitly blocks caching `text/html` under `/assets/*`.
+- Under high-density stacking, Matter.js soft-solver constraints may trigger rare `floor` recovery events (`docs/KNOWN_ISSUES.md`).
+- Virtual shredding is for relaxation only — it never modifies, uploads, or deletes original files.

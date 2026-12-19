@@ -1,0 +1,28 @@
+# Tactile Studio — Release Record (`v0.2.0`)
+
+- **Release Title:** `Tactile Studio v0.2.0 — First Public Release`
+- **Release Date:** 2026-12-19
+- **Live Website:** https://tactilestudio.joopererer.com
+- **Direct Shredly URL:** https://tactilestudio.joopererer.com/play/shredly
+- **Backup Workers URL:** https://tactile-studio.joopererer.workers.dev
+- **GitHub Repository:** https://github.com/joopererer/tactile-studio (`PUBLIC` · `MIT License`)
+- **Cloudflare Deployment:**
+  - Worker Name: `tactile-studio`
+  - Version ID: `cc72dc52-1db9-4a43-83e4-30ce33dd331b`
+  - Deployed Source Commit: `a829282` (`chore(deploy): configure Tactile Studio custom domain`)
+  - Service Worker Cache Version: `tactile-studio-shell-5e6207246d82`
+  - **Note:** W2.7c adds only documentation, brand/media assets, and marketing drafts — zero runtime code changes, so Cloudflare was **not** redeployed and the verified production build remains identical.
+- **Frozen Shredly Core Fingerprint:**
+  - Directory: `src/simulators/shredly/` (`40/40` files)
+  - SHA-256 (`relpath + content`): `0d5a8f5e976319cca678dbcff46a3d81945eac0ab0e801134631c6b9a4e7183a`
+- **Real-Device Acceptance:**
+  - PC Chrome / Edge: **7/7 PASS**
+  - Android Chrome: **7/7 PASS**
+  - Total: **14/14 PASS** (iOS / iPadOS Safari and PC Firefox remain **`PENDING`**)
+- **Release Media:**
+  - `docs/media/banner.png` (`1280×360`)
+  - `docs/media/social-preview.png` (`1280×640`)
+  - `docs/media/demo-av.mp4` (`1280×720`, H.264 + AAC 48 kHz stereo, `12.18s`, `0.96 MB`, `mean_volume: -22.1 dB`, `max_volume: -5.7 dB`)
+  - `docs/media/demo.gif` (`720 px` wide, `10 fps`, `2.27 MB`)
+  - Checksums: `docs/media/SHA256SUMS.txt`
+- **GitHub Social Preview:** Cannot be uploaded via official `gh` CLI or public REST API — upload `docs/media/social-preview.png` manually in GitHub **Settings → General → Social preview**.
