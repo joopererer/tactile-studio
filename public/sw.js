@@ -12,7 +12,6 @@
 const CACHE_NAME = 'tactile-studio-shell-dev';
 const APP_SHELL_URLS = [
   '/',
-  '/index.html',
   '/manifest.webmanifest',
   '/icons/icon-192.svg',
   '/icons/icon-512.svg',
@@ -78,12 +77,21 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // SPA navigation requests (e.g. /, /play/shredly):
-  // network-first, falling back ONLY to this SW version's cached /index.html.
+  // network-first, falling back ONLY to this SW version's cached '/' shell.
+  // Re-wrap if a host returned a redirected response (e.g. /index.html -> /).
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request).catch(async () => {
         const cache = await caches.open(CACHE_NAME);
-        return cache.match('/index.html');
+        const cached = (await cache.match('/')) || (await cache.match('/index.html'));
+        if (cached && cached.redirected) {
+          return new Response(await cached.blob(), {
+            status: cached.status,
+            statusText: cached.statusText,
+            headers: cached.headers,
+          });
+        }
+        return cached;
       }),
     );
     return;
@@ -98,7 +106,9 @@ self.addEventListener('fetch', (event) => {
       const cached = await cache.match(url.pathname, { ignoreSearch: true });
       if (cached) return cached;
       const response = await fetch(request);
-      if (response && response.status === 200 && response.type === 'basic') {
+      const ct = response.headers.get('content-type') || '';
+      const isHtmlForAsset = url.pathname.startsWith('/assets/') && ct.includes('text/html');
+      if (response && response.status === 200 && response.type === 'basic' && !isHtmlForAsset) {
         await cache.put(url.pathname, response.clone());
       }
       return response;

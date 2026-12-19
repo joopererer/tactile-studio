@@ -5,7 +5,7 @@
 
 一个本地优先、随时打开的数字触感工作室（Web / 离线 PWA）。**Shredly** 是旗下第一款旗舰模拟器：真实感柔性纸带、2.5D 进纸弯曲、透明收集箱物理堆积与程序化机械 ASMR 音效——**零图片上传、零账号、零遥测、绝不修改或删除真实文件**。
 
-> **在线体验入口**：_待 Cloudflare Workers Static Assets 预发布部署完成后填写（W2.7b）。_
+> **在线预发布体验入口**：[https://tactile-studio.joopererer.workers.dev](https://tactile-studio.joopererer.workers.dev) _（Cloudflare Workers Static Assets · 候选版本 `0.2.0`，待线上 PC / Android 真机验收）_。
 
 ---
 

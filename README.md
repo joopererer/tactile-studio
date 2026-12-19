@@ -5,7 +5,7 @@
 
 A local-first digital tactile studio built for the browser and offline-ready PWA. **Shredly** is the flagship #1 simulator: realistic paper shredding with flexible strips, 2.5D feed bend, interactive bin physics, and procedural mechanical ASMR audio — with **zero image uploads, zero accounts, zero tracking, and zero real file deletion**.
 
-> **Online Preview**: _Pending Cloudflare Workers Static Assets staging deployment (W2.7b)._
+> **Online Preview (Staging)**: [https://tactile-studio.joopererer.workers.dev](https://tactile-studio.joopererer.workers.dev) _(Cloudflare Workers Static Assets · release candidate `0.2.0` pending online PC/Android human acceptance)_.
 
 ---
 
